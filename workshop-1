@@ -1,0 +1,62 @@
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib.animation as animation
+
+# proper setup with mathhhh
+
+g = 9.81 # acceleration shoutout gravity
+dt = 0.04 # time 
+time = np.arange(0, 10, dt) # time array
+
+# values represent the initial positions and velocities on the two balls
+
+y1, v1 = 5, 0 # ball 1
+y2, v2 = 10, 0 # ball 2 
+
+ys1, ys2 = [], [] # lists to store the positions of the balls over time thank you aeden
+
+# physics simulation for both balls
+for t in time:
+    # ball 1!
+    v1 -= g * dt # update velocity which is shown
+    y1 += v1 * dt # update positon which is shown
+    if y1 <= 0: # if the ball hits the ground
+        y1 = 0 # reset position to ground level
+        v1 = -v1 * 0.9 # reverse velocity and apply energy loss factor of 0.9 wow physics 
+    ys1.append(y1) # store position of ball 1
+
+    # ball 2!
+    v2 -= g * dt # update velocity which is shown
+    y2 += v2 * dt # update position which is shown
+    if y2 <= 0: # if the ball hits the ground
+        y2 = 0 # reset position to ground level
+        v2 = -v2 * 0.9 # reverse velocity and apply energy loss factor of 0.9 wow physics
+    ys2.append(y2) # store position of ball 2
+
+# animation with matplotlib but its my first time ever 
+
+fig, ax = plt.subplots() # create a new figure and one set of axes to draw on 
+ax.set_xlim(-1, 2) # x limits
+ax.set_ylim(0, 10) # y limits
+ax.set_title("Bouncing Balls") # title because yes
+ax.set_xlabel("x") # x label
+ax.set_ylabel("y") # y label
+
+ball1, = ax.plot([], [], 'ro', markersize=20) # red ball since r is red and o is the marker thingy
+ball2, = ax.plot([], [], 'bo', markersize=20) # blue ball since blue is b and o is the marker thingy
+
+# initialization function for animation
+def init():
+    ball1.set_data([], [])
+    ball2.set_data([], [])
+    return ball1, ball2
+
+# animation function to update frames
+def animate(i):
+    ball1.set_data([0.5], [ys1[i]])  # update ball 1 position
+    ball2.set_data([1.0], [ys2[i]])  # update ball 2 position
+    return ball1, ball2
+
+# create the animation
+ani = animation.FuncAnimation(fig, animate, frames=len(ys1), interval=dt*1000, blit=True, init_func=init) # create animation
+plt.show() # show the animation
